@@ -13,6 +13,12 @@ Servis hiçbir bağlantıyı açmaz ya da indirmez.
 > (magic bytes, double extensions, macros, clamd and VirusTotal hash lookup) into one 0–100 risk score
 > with human-readable reasons. No URL is ever fetched.
 
+## Canlı demo
+
+[![Render'a yükle](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rose-omer/Spam-Mail-Detection)
+
+Düğme servisi `render.yaml` ile kurar: demo kipi, dış servisler kapalı, istek sınırı küçük. Ücretsiz planda servis boşta uyur; ilk açılış yaklaşık 1 dakika sürer.
+
 ## Proje hakkında
 
 Bu proje, **EMAR Proje** şirketinde gerçekleştirdiğim staj süresince geliştirilmiştir.

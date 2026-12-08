@@ -20,5 +20,6 @@ ENV PATH="/app/.venv/bin:$PATH" \
 USER app
 EXPOSE 8100
 HEALTHCHECK --interval=30s --timeout=3s --start-period=20s \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health', timeout=2)"
-CMD ["uvicorn", "spammaild.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8100", "--proxy-headers"]
+  CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8100\")}/health', timeout=2)"
+# Render gibi platformlar portu PORT ile verir; yoksa 8100.
+CMD ["sh", "-c", "exec uvicorn spammaild.main:create_app --factory --host 0.0.0.0 --port ${PORT:-8100} --proxy-headers"]
